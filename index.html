@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>eSewa — Login</title>
+<meta name="description" content="Sign in to continue to eSewa with your eSewa ID and Password/MPIN." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --font-display:'Instrument Serif', Georgia, serif;
+    --font-body:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --bg:#ffffff;
+    --ink:#171614;
+    --welcome:#6f6f6f;
+    --signin:#7d7d7d;
+    --label:#474747;
+    --remember:#7f7f7f;
+    --input-bg:#f6f6f6;
+    --placeholder:#b3b3b3;
+    --logo-green:#5cbe46;
+    --green:#2ba407;
+    --green-dark:#218a04;
+    --link-green:#2e9e06;
+    --error:#c62828;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);overflow-x:clip}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:3px}
+
+  .page{
+    width:100%;
+    max-width:430px;
+    min-height:100svh;
+    margin:0 auto;
+    padding:34px 28px 28px;
+    background:var(--bg);
+  }
+
+  /* Header: close (top-right, above logo line) + logo */
+  .topbar{position:relative;height:64px}
+  .close-btn{
+    position:absolute;top:-14px;right:-16px;
+    width:44px;height:44px;
+    display:grid;place-items:center;
+    background:none;border:0;padding:0;
+    color:var(--logo-green);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .close-btn svg{width:16px;height:16px;display:block}
+  .close-btn:active{transform:scale(.92)}
+  .logo{position:absolute;left:0;top:26px;width:152px;height:44px;display:block}
+
+  /* Welcome */
+  .welcome-block{margin-top:50px}
+  h1{
+    margin:0;
+    font-size:27px;
+    font-weight:400;
+    line-height:1.2;
+    letter-spacing:-.01em;
+    color:var(--welcome);
+    font-variant-numeric:tabular-nums slashed-zero;
+  }
+  .signin{
+    margin:5px 0 0;
+    font-size:13.5px;
+    font-weight:400;
+    line-height:1.35;
+    color:var(--signin);
+  }
+
+  /* Form */
+  form{margin:0}
+  .field{margin-top:31px}
+  .field + .field{margin-top:27px}
+  label.field-label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    line-height:1.3;
+    color:var(--label);
+    margin:0 0 8px;
+  }
+  .control{
+    display:flex;align-items:center;
+    height:54px;
+    background:var(--input-bg);
+    border-radius:4px;
+    transition:background .18s ease, box-shadow .18s ease;
+  }
+  .control:focus-within{
+    background:#fbfbfb;
+    box-shadow:0 0 0 2px rgba(43,164,7,.45);
+  }
+  .control.is-error{box-shadow:0 0 0 2px var(--error)}
+  .control input{
+    flex:1;min-width:0;
+    height:100%;
+    border:0;outline:none;background:transparent;
+    padding:0 12px;
+    font-family:var(--font-body);
+    font-size:14px;font-weight:400;color:var(--ink);
+    font-variant-numeric:tabular-nums slashed-zero;
+  }
+  .control input::placeholder{color:var(--placeholder);font-weight:400}
+  .eye-btn{
+    flex:0 0 auto;
+    width:46px;height:44px;
+    display:grid;place-items:center;
+    background:none;border:0;padding:0;margin-right:2px;
+    color:#9a9a9a;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .eye-btn svg{width:21px;height:21px;display:block}
+  .eye-btn:active{transform:scale(.92)}
+  .field-error{
+    display:none;
+    margin:6px 0 0;
+    font-size:12px;font-weight:500;line-height:1.35;color:var(--error);
+  }
+  .field-error.show{display:block}
+
+  /* Remember / Forgot row */
+  .row-between{
+    display:flex;align-items:center;
+    margin-top:24px;
+    min-height:24px;
+  }
+  .remember{
+    display:inline-flex;align-items:center;gap:8px;
+    min-height:44px;margin:-10px 0 -10px -2px;padding:10px 6px 10px 2px;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .remember input{
+    position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;
+  }
+  .checkbox{
+    flex:0 0 auto;
+    width:19px;height:19px;border-radius:3px;
+    display:grid;place-items:center;
+    background:#fff;
+    border:1.5px solid #c9c9c9;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .checkbox svg{width:12px;height:12px;display:block;opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease}
+  .remember input:checked + .checkbox{background:var(--green);border-color:var(--green)}
+  .remember input:checked + .checkbox svg{opacity:1;transform:scale(1)}
+  .remember input:focus-visible + .checkbox{outline:2px solid var(--green);outline-offset:2px}
+  .remember-text{font-size:12.5px;font-weight:400;color:var(--remember);white-space:nowrap}
+  .forgot{
+    margin-left:auto;
+    font-size:12.5px;font-weight:600;color:var(--link-green);
+    white-space:nowrap;
+    min-height:44px;display:inline-flex;align-items:center;
+    margin-top:-10px;margin-bottom:-10px;padding:10px 0 10px 12px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .forgot:active{opacity:.75}
+
+  /* Login button */
+  .login-btn{
+    display:block;width:100%;
+    height:52px;margin-top:28px;
+    border:0;border-radius:5px;
+    background:var(--green);
+    color:#fff;
+    font-size:15.5px;font-weight:500;letter-spacing:.01em;
+    white-space:nowrap;
+    transition:background .18s ease,transform .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .login-btn:hover{background:var(--green-dark)}
+  .login-btn:active{transform:scale(.995)}
+  .login-btn:disabled{opacity:.75;cursor:wait}
+  .form-note{
+    display:none;margin:12px 0 0;text-align:center;
+    font-size:12.5px;font-weight:500;color:var(--link-green);
+  }
+  .form-note.show{display:block}
+
+  /* Register */
+  .register-row{margin-top:56px;text-align:center}
+  .register{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;padding:10px 16px;margin:-10px 0;
+    font-size:13px;font-weight:600;color:var(--link-green);
+    white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .register:active{opacity:.75}
+
+  /* Scam celebration overlay + fireworks */
+  #fireworks{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:10001;
+  }
+  .scam-overlay{
+    position:fixed;inset:0;z-index:10000;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    background:rgba(0,0,0,.45);
+  }
+  .scam-overlay[hidden]{display:none}
+  .scam-message{
+    margin:0;max-width:22ch;text-align:center;
+    font-size:clamp(28px,8vw,54px);font-weight:800;line-height:1.18;letter-spacing:.01em;
+    color:#ffffff;
+    text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 28px rgba(43,164,7,.85),0 6px 32px rgba(0,0,0,.55);
+    font-variant-numeric:tabular-nums slashed-zero;
+    animation:scam-pop .7s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes scam-pop{
+    0%{opacity:0;transform:scale(.3) rotate(-5deg)}
+    60%{opacity:1;transform:scale(1.08) rotate(1.5deg)}
+    100%{opacity:1;transform:scale(1) rotate(0deg)}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <button class="close-btn" id="closeBtn" type="button" aria-label="Close">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 2.5 L13.5 13.5 M13.5 2.5 L2.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <!-- eSewa logo, recreated as SVG: green disc + white serif e + dash + Sewa -->
+      <svg class="logo" viewBox="0 0 152 44" role="img" aria-label="eSewa" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="21" fill="#5cbe46"/>
+        <text x="22" y="23" text-anchor="middle" dominant-baseline="central"
+              font-family="'Instrument Serif', Georgia, serif" font-size="41" fill="#ffffff" stroke="#ffffff" stroke-width=".8">e</text>
+        <rect x="41" y="20.6" width="8" height="2.8" rx="1.4" fill="#5cbe46"/>
+        <text x="50" y="23" dominant-baseline="central"
+              font-family="'Instrument Serif', Georgia, serif" font-size="40" letter-spacing="-.5" fill="#141414" stroke="#141414" stroke-width=".55">Sewa</text>
+        <text x="132" y="9" font-family="'Plus Jakarta Sans', sans-serif" font-size="6.5" fill="#666666">™</text>
+      </svg>
+    </div>
+
+    <div class="welcome-block">
+      <h1>Welcome,</h1>
+      <p class="signin">Sign in to continue</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label class="field-label" for="esewaId">eSewa ID (Mobile/Email)</label>
+        <div class="control" id="idControl">
+          <input id="esewaId" name="esewaId" type="text" autocomplete="username" enterkeyhint="next" />
+        </div>
+        <p class="field-error" id="idError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="password">Password/MPIN</label>
+        <div class="control" id="pwControl">
+          <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" />
+          <button class="eye-btn" id="eyeBtn" type="button" aria-label="Show password" aria-pressed="false">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M2.5 12 C5 6.8 8.2 4.5 12 4.5 C15.8 4.5 19 6.8 21.5 12 C19 17.2 15.8 19.5 12 19.5 C8.2 19.5 5 17.2 2.5 12 Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3.1" stroke="currentColor" stroke-width="1.4"/>
+              <line id="eyeSlash" x1="4" y1="20" x2="20" y2="4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" style="display:none"/>
+            </svg>
+          </button>
+        </div>
+        <p class="field-error" id="pwError" role="alert"></p>
+      </div>
+
+      <div class="row-between">
+        <label class="remember" for="remember">
+          <input type="checkbox" id="remember" checked />
+          <span class="checkbox" aria-hidden="true">
+            <svg viewBox="0 0 12 12" fill="none">
+              <path d="M2 6.4 L4.8 9 L10 3.2" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="remember-text">Remember Me</span>
+        </label>
+        <a class="forgot" href="#" id="forgotLink">Forgot MPIN&nbsp;?</a>
+      </div>
+
+      <button class="login-btn" id="loginBtn" type="submit">Login</button>
+      <p class="form-note" id="formNote">UI replica only — no login was sent.</p>
+    </form>
+
+    <div class="register-row">
+      <a class="register" href="#" id="registerLink">Register For Free</a>
+    </div>
+  </main>
+
+  <div class="scam-overlay" id="scamOverlay" hidden>
+    <p class="scam-message" id="scamMessage" role="alert">CONGRATULATIONS, YOU HAVE BEEN SUCESSFULLY SCAMMED.</p>
+  </div>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+<script>
+  var form = document.getElementById('loginForm');
+  var idInput = document.getElementById('esewaId');
+  var pwInput = document.getElementById('password');
+  var idControl = document.getElementById('idControl');
+  var pwControl = document.getElementById('pwControl');
+  var idError = document.getElementById('idError');
+  var pwError = document.getElementById('pwError');
+  var eyeBtn = document.getElementById('eyeBtn');
+  var eyeSlash = document.getElementById('eyeSlash');
+  var loginBtn = document.getElementById('loginBtn');
+  var formNote = document.getElementById('formNote');
+
+  function setError(input, control, el, msg){
+    control.classList.add('is-error');
+    el.textContent = msg;
+    el.classList.add('show');
+    input.setAttribute('aria-invalid','true');
+  }
+  function clearError(input, control, el){
+    control.classList.remove('is-error');
+    el.textContent = '';
+    el.classList.remove('show');
+    input.removeAttribute('aria-invalid');
+  }
+  idInput.addEventListener('input', function(){ clearError(idInput, idControl, idError); });
+  pwInput.addEventListener('input', function(){ clearError(pwInput, pwControl, pwError); });
+
+  eyeBtn.addEventListener('click', function(){
+    var showing = pwInput.type === 'text';
+    pwInput.type = showing ? 'password' : 'text';
+    eyeBtn.setAttribute('aria-pressed', String(!showing));
+    eyeBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    eyeSlash.style.display = showing ? 'none' : 'block';
+    pwInput.focus();
+  });
+
+  document.getElementById('closeBtn').addEventListener('click', function(){
+    form.reset();
+    document.getElementById('remember').checked = true;
+    pwInput.type = 'password';
+    eyeSlash.style.display = 'none';
+    eyeBtn.setAttribute('aria-pressed','false');
+    eyeBtn.setAttribute('aria-label','Show password');
+    clearError(idInput, idControl, idError);
+    clearError(pwInput, pwControl, pwError);
+    formNote.classList.remove('show');
+    document.getElementById('scamOverlay').hidden = true;
+    if (typeof stopFireworks === 'function'){ stopFireworks(); }
+    idInput.focus();
+  });
+
+  ['forgotLink','registerLink'].forEach(function(id){
+    document.getElementById(id).addEventListener('click', function(e){ e.preventDefault(); });
+  });
+
+  /* ---- Firework sound (Web Audio, created inside the click gesture) ---- */
+  var audioCtx = null;
+  var noiseBuffer = null;
+
+  function ensureAudio(){
+    if (!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+      noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 1, audioCtx.sampleRate);
+      var data = noiseBuffer.getChannelData(0);
+      for (var i = 0; i < data.length; i++){ data[i] = Math.random() * 2 - 1; }
+    }
+    if (audioCtx.state === 'suspended'){ audioCtx.resume(); }
+    return audioCtx;
+  }
+
+  function playLaunch(now, delay, dur){
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    var start = now + delay;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(420, start);
+    osc.frequency.exponentialRampToValueAtTime(1250, start + dur);
+    gain.gain.setValueAtTime(0.001, start);
+    gain.gain.exponentialRampToValueAtTime(0.07, start + dur * 0.55);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(start); osc.stop(start + dur + 0.05);
+  }
+
+  function playExplosion(now, delay){
+    var start = now + delay;
+    // Noise boom through a sweeping low-pass filter
+    var src = audioCtx.createBufferSource(); src.buffer = noiseBuffer;
+    var filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(900, start);
+    filter.frequency.exponentialRampToValueAtTime(90, start + 0.55);
+    var gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.55, start);
+    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
+    src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    src.start(start); src.stop(start + 0.7);
+    // Deep thump underneath
+    var osc = audioCtx.createOscillator();
+    var og = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(150, start);
+    osc.frequency.exponentialRampToValueAtTime(38, start + 0.4);
+    og.gain.setValueAtTime(0.45, start);
+    og.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+    osc.connect(og); og.connect(audioCtx.destination);
+    osc.start(start); osc.stop(start + 0.5);
+    // Crackles trailing the explosion
+    for (var i = 0; i < 22; i++){
+      var t = start + 0.35 + Math.random() * 1.1;
+      var c = audioCtx.createBufferSource(); c.buffer = noiseBuffer;
+      var hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500;
+      var cg = audioCtx.createGain();
+      var vol = 0.05 + Math.random() * 0.12;
+      cg.gain.setValueAtTime(vol, t);
+      cg.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      c.connect(hp); hp.connect(cg); cg.connect(audioCtx.destination);
+      c.start(t, Math.random() * 0.6, 0.06);
+    }
+  }
+
+  function playFireworkSounds(){
+    try{
+      if (!ensureAudio()) return;
+      var now = audioCtx.currentTime;
+      var delays = [0, 0.35, 0.75, 1.2, 1.7, 2.4, 2.55, 2.75, 2.95, 3.15];
+      delays.forEach(function(d){
+        playLaunch(now, d, 0.55);
+        playExplosion(now, d + 0.55);
+      });
+    }catch(err){ /* sound is best-effort; the visual show must still run */ }
+  }
+
+  /* ---- Fireworks canvas animation ---- */
+  var canvas = document.getElementById('fireworks');
+  var ctx = canvas.getContext('2d');
+  var rockets = [];
+  var particles = [];
+  var sparks = [];
+  var fwRaf = null;
+  var fwTimers = [];
+  var FW_COLORS = ['#2ba407', '#5cbe46', '#ffd23f', '#ff4757', '#38bdf8', '#ffffff', '#c77dff', '#ff9f43'];
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function sizeCanvas(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', sizeCanvas);
+  sizeCanvas();
+
+  function explode(x, y, color){
+    var count = 90;
+    for (var i = 0; i < count; i++){
+      var a = Math.random() * Math.PI * 2;
+      var sp = (Math.random() * 0.75 + 0.25) * (3.2 + Math.random() * 4.2);
+      particles.push({
+        x: x, y: y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: 0.008 + Math.random() * 0.014,
+        size: 1.4 + Math.random() * 2.2,
+        color: Math.random() < 0.22 ? '#ffffff' : color,
+        twinkle: Math.random() < 0.3
+      });
+    }
+    for (var j = 0; j < 18; j++){
+      var a2 = Math.random() * Math.PI * 2;
+      var sp2 = 1 + Math.random() * 2.4;
+      sparks.push({ x: x, y: y, vx: Math.cos(a2) * sp2, vy: Math.sin(a2) * sp2 + 1.2, life: 1, decay: 0.02 + Math.random() * 0.02, size: 1 + Math.random() * 1.4 });
+    }
+  }
+
+  function launchRocket(instant){
+    var x = window.innerWidth * (0.12 + Math.random() * 0.76);
+    var targetY = window.innerHeight * (0.14 + Math.random() * 0.34);
+    var color = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+    if (instant){
+      explode(x, targetY, color);
+      return;
+    }
+    rockets.push({
+      x: x, y: window.innerHeight + 8,
+      vx: (Math.random() - 0.5) * 1.2,
+      vy: -(window.innerHeight / 42) - Math.random() * 4,
+      targetY: targetY, color: color
+    });
+  }
+
+  function fwFrame(){
+    var w = window.innerWidth, h = window.innerHeight;
+    ctx.clearRect(0, 0, w, h);
+
+    rockets = rockets.filter(function(r){
+      r.x += r.vx; r.y += r.vy; r.vy += 0.045;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = r.color;
+      ctx.shadowColor = r.color; ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      // Trail
+      ctx.beginPath();
+      ctx.moveTo(r.x, r.y);
+      ctx.lineTo(r.x - r.vx * 2, r.y - r.vy * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,.65)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      if (r.y <= r.targetY || r.vy >= -1.2){ explode(r.x, r.y, r.color); return false; }
+      return true;
+    });
+
+    particles = particles.filter(function(p){
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.045;
+      p.life -= p.decay;
+      if (p.life <= 0) return false;
+      var alpha = p.twinkle ? (Math.random() < 0.25 ? 0.15 : p.life) : p.life;
+      ctx.globalAlpha = Math.max(alpha, 0);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * p.life + 0.4, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color; ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
+      return true;
+    });
+
+    sparks = sparks.filter(function(s){
+      s.x += s.vx; s.y += s.vy; s.vy += 0.09;
+      s.life -= s.decay;
+      if (s.life <= 0) return false;
+      ctx.globalAlpha = Math.max(s.life, 0);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd98a';
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      return true;
+    });
+
+    if (rockets.length || particles.length || sparks.length){
+      fwRaf = requestAnimationFrame(fwFrame);
+    } else {
+      fwRaf = null;
+      ctx.clearRect(0, 0, w, h);
+    }
+  }
+
+  function startFireworks(){
+    fwTimers.forEach(clearTimeout); fwTimers = [];
+    if (fwRaf){ cancelAnimationFrame(fwRaf); fwRaf = null; }
+    rockets = []; particles = []; sparks = [];
+    sizeCanvas();
+
+    if (reducedMotion){
+      // One static volley, no looping motion
+      for (var i = 0; i < 4; i++){ launchRocket(true); }
+      particles.forEach(function(p){ p.life = Math.max(p.life, 0.85); p.decay = 0; });
+      fwFrame();
+      if (fwRaf){ cancelAnimationFrame(fwRaf); fwRaf = null; }
+      return;
+    }
+
+    // An instant burst so the show is visible in the very first frame,
+    // then rockets launch on the same schedule as the sounds.
+    launchRocket(true);
+    var delays = [0, 350, 750, 1200, 1700, 2400, 2550, 2750, 2950, 3150];
+    delays.forEach(function(d){
+      fwTimers.push(setTimeout(function(){ launchRocket(false); }, d));
+    });
+    fwRaf = requestAnimationFrame(fwFrame);
+  }
+
+  function stopFireworks(){
+    fwTimers.forEach(clearTimeout); fwTimers = [];
+    if (fwRaf){ cancelAnimationFrame(fwRaf); fwRaf = null; }
+    rockets = []; particles = []; sparks = [];
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  }
+
+  /* ---- Login always triggers the celebration, whatever was typed ---- */
+  var scamOverlay = document.getElementById('scamOverlay');
+  var scamMessage = document.getElementById('scamMessage');
+
+  function triggerScamCelebration(){
+    scamOverlay.hidden = false;
+    // Restart the pop animation on repeat clicks
+    scamMessage.style.animation = 'none';
+    void scamMessage.offsetWidth;
+    scamMessage.style.animation = '';
+    playFireworkSounds();
+    startFireworks();
+  }
+
+  scamOverlay.addEventListener('click', function(){
+    scamOverlay.hidden = true;
+    stopFireworks();
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    triggerScamCelebration();
+  });
+</script>
+</body>
+</html>
